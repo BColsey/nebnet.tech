@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <!-- BD Code app icon: the cat on the brand's rounded square -->
+  <rect width="96" height="96" rx="22" fill="#171C26"/>
+  <path d="M23 53 29 24 44 40M73 53 66 23 52 40" fill="none" stroke="#C9D1DC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 3.4"/>
+  <ellipse cx="48" cy="56" rx="24" ry="19" fill="none" stroke="#C9D1DC" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.1 3.4"/>
+  <circle cx="38" cy="55" r="6" fill="#D6DC5C" opacity=".25"/><circle cx="38" cy="55" r="2.2" fill="#D6DC5C"/>
+  <circle cx="58" cy="55" r="6" fill="#D6DC5C" opacity=".25"/><circle cx="58" cy="55" r="2.2" fill="#D6DC5C"/>
+  <path d="M45.8 64h4.4L48 66.6z" fill="#EAA0AE"/>
+  <path d="M42 66 28 64M42 69 29 71M54 66 68 64M54 69 67 71" stroke="#C9D1DC" stroke-width="1.3" stroke-linecap="round" opacity=".75" fill="none"/>
+</svg>

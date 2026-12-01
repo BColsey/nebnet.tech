@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nebnet — AI projects</title>
+  <meta name="description" content="Nebnet is a one-page portfolio of AI projects: experiments, tools and products built with models.">
+  <meta name="theme-color" content="#04060C">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://nebnet.tech/">
+  <meta property="og:url" content="https://nebnet.tech/">
+  <meta property="og:title" content="Nebnet — AI projects">
+  <meta property="og:description" content="Experiments, tools and products built with models. Each one is a small door into something larger.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <!-- Nebnet wordmark: single-stroke lowercase, from the brand sheet -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="wordmark" viewBox="-2 2 82 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 20V10M0 15a5 5 0 0 1 10 0v5"/><path d="M14 15h10a5 5 0 1 0 -1.17 3.21"/><path d="M28 4v16M28 15a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/><path d="M42 20V10M42 15a5 5 0 0 1 10 0v5"/><path d="M56 15h10a5 5 0 1 0 -1.17 3.21"/><path d="M73 6v10.5a3.5 3.5 0 0 0 3.5 3.5H78L70 10h8"/>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#projects">Skip to projects</a>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Nebnet — back to top"><svg class="wordmark" viewBox="-2 2 82 20" role="img" aria-label="nebnet"><use href="#wordmark"/></svg></a>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <!-- faint guide lines from the brand sheet -->
+      <svg class="guides" viewBox="0 0 1200 820" preserveAspectRatio="none" fill="none" stroke="#3FE0F5" stroke-width="1" opacity="0.09">
+        <path d="M0 120L1200 40"/><path d="M0 610L1200 700"/><path d="M180 0V820"/><path d="M1010 0L1060 820"/>
+      </svg>
+      <canvas class="mark hero-mark" data-n="9000" data-span="80" data-hud="1" data-seed="7" role="img" aria-label="Nebnet mark: a door made of a cloud of points, with an orbit"></canvas>
+      <div class="hero-copy">
+        <svg class="wordmark" viewBox="-2 2 82 20" role="img" aria-label="nebnet"><use href="#wordmark"/></svg>
+        <p class="eyebrow">Nebnet · AI projects</p>
+        <h1 id="hero-title">A constellation of AI projects.</h1>
+        <p class="lede">Nebnet is where I collect what I build with models — tools, custom models and experiments. Some are shipping; some are still in training.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#projects">Browse projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section" tabindex="-1" aria-labelledby="projects-title">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">01 / Projects</p>
+          <h2 id="projects-title">Everything I've built with AI</h2>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects by tag"></div>
+      </div>
+      <ol class="grid" id="project-grid"></ol>
+      <p class="empty" id="project-empty" hidden>No projects yet — add them in assets/data.js.</p>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-title">
+      <p class="eyebrow">02 / About</p>
+      <h2 id="about-title">Work in progress, in the open.</h2>
+      <div class="prose reveal">
+        <p>Nebnet is where my AI work lives — tools, custom models and experiments. Some of it is shipping, some of it is still in training, and each project gets a page here when there is something to show.</p>
+        <p>If a project is only a teaser, that's deliberate. The details land when they're real.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <p class="eyebrow">03 / Contact</p>
+      <h2 id="contact-title">Let's build something.</h2>
+      <div class="cta reveal">
+        <a class="btn btn-primary" href="https://github.com/BColsey" target="_blank" rel="noopener me">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <svg class="wordmark" viewBox="-2 2 82 20" role="img" aria-label="nebnet"><use href="#wordmark"/></svg>
+    <span>© <span id="year">2025</span> Nebnet</span>
+  </footer>
+
+  <noscript><p style="max-width:1120px;margin:0 auto;padding:0 24px 40px;color:#8C97C9">Enable JavaScript to see the project list and the living mark.</p></noscript>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/logo.js"></script>
+</body>
+</html>
