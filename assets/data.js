@@ -10,7 +10,7 @@
  *   tags         short labels — they also become the filter buttons, optional
  *   links        [{ label, url }] e.g. Visit, Code, Docs, Write-up, optional
  *   page         path to a project page — the title links to it and a "Read more" link is added
- *   mark         "nebnet" (default) or "bd" — which living mark sits in the tile
+ *   mark         "nebnet" (default), "bd" (BD Code cat) or "keyhole" (the door in Keyhole's palette)
  *   image        path or URL to a screenshot; leave out to use a living-mark tile
  *
  * A teaser is just an entry with only name + tagline + status: it reveals the
@@ -23,6 +23,12 @@ window.NEBNET_PROJECTS = [
     status: "building",
     page: "bd-code.html",
     mark: "bd",
+  },
+  {
+    name: "Keyhole",
+    tagline: "In the works.",
+    status: "building",
+    mark: "keyhole",
   },
   {
     name: "Custom coding models for Go",

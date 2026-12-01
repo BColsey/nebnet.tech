@@ -12,11 +12,11 @@
 
   // Cards
   grid.innerHTML = projects.map((p, i) => {
-    const mark = p.mark || 'nebnet';
+    const look = { bd: { mark: 'bd', tile: '#171C26' }, keyhole: { mark: 'nebnet', mode: 'keyhole', tile: '#0F4C5C' } }[p.mark] || { mark: 'nebnet' };
     const visual = p.image
       ? `<img class="emblem" src="${esc(p.image)}" alt="" width="56" height="56" loading="lazy">`
-      : `<canvas class="mark" data-mark="${esc(mark)}" data-n="600" data-span="60" data-seed="${(mark === 'bd' ? 11 : 7) + i}" aria-hidden="true"></canvas>`;
-    const tile = { bd: ' style="background:#171C26"' }[mark] || '';
+      : `<canvas class="mark" data-mark="${look.mark}"${look.mode ? ` data-mode="${look.mode}"` : ''} data-n="600" data-span="60" data-seed="${(look.mark === 'bd' ? 11 : 7) + i}" aria-hidden="true"></canvas>`;
+    const tile = look.tile ? ` style="background:${look.tile}"` : '';
     const links = [{ label: 'Read more', url: p.page }, ...(p.links || [])].filter((l) => l.url).map((l) =>
       `<a href="${esc(l.url)}"${/^https?:/i.test(l.url) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)}<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join('');
     return `<li class="card reveal" data-tags="${(p.tags || []).map(norm).map(esc).join(' ')}">
