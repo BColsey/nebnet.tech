@@ -12,10 +12,10 @@
 
   // Cards
   grid.innerHTML = projects.map((p, i) => {
-    const look = { bd: { mark: 'bd', tile: '#171C26' }, keyhole: { mark: 'nebnet', mode: 'keyhole', tile: '#0F4C5C' } }[p.mark] || { mark: 'nebnet' };
+    const look = { bd: { mark: 'bd', seed: 11, tile: '#171C26' }, keyhole: { mark: 'keyhole', seed: 13, tile: '#0F4C5C' } }[p.mark] || { mark: 'nebnet', seed: 7 };
     const visual = p.image
       ? `<img class="emblem" src="${esc(p.image)}" alt="" width="56" height="56" loading="lazy">`
-      : `<canvas class="mark" data-mark="${look.mark}"${look.mode ? ` data-mode="${look.mode}"` : ''} data-n="600" data-span="60" data-seed="${(look.mark === 'bd' ? 11 : 7) + i}" aria-hidden="true"></canvas>`;
+      : `<canvas class="mark" data-mark="${look.mark}"${look.mode ? ` data-mode="${look.mode}"` : ''} data-n="600" data-span="60" data-seed="${look.seed + i}" aria-hidden="true"></canvas>`;
     const tile = look.tile ? ` style="background:${look.tile}"` : '';
     const links = [{ label: 'Read more', url: p.page }, ...(p.links || [])].filter((l) => l.url).map((l) =>
       `<a href="${esc(l.url)}"${/^https?:/i.test(l.url) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)}<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join('');

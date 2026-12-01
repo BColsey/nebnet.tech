@@ -1,13 +1,14 @@
 /*
  * Nebnet living marks — particle-canopy logos ported verbatim from the brand sheets:
- *   data-mark="nebnet"  "a door made of a cloud of points, with an orbit"  (Nebnet living logo: Orbit)
- *   data-mark="bd"      "a grey cat's head made of a cloud of points, with an orbit"  (BD Code living logo)
+ *   data-mark="nebnet"   "a door made of a cloud of points, with an orbit"  (Nebnet living logo: Orbit)
+ *   data-mark="bd"       "a grey cat's head made of a cloud of points, with an orbit"  (BD Code living logo)
+ *   data-mark="keyhole"  "a keyhole made of a cloud of points, with an orbit"  (Keyhole living logo: a glint travels the rim)
  * The React lifecycle is replaced by one shared requestAnimationFrame loop that only
  * draws canvases that are on screen.
  *
  * Animates every <canvas class="mark">. Attributes:
- *   data-mark   nebnet | bd (default nebnet)
- *   data-n      point count (default 1000)     data-mode  colour palette (see COLS; default space / bd)
+ *   data-mark   nebnet | bd | keyhole (default nebnet)
+ *   data-n      point count (default 1000)     data-mode  colour palette (see COLS; default space / bd / keyhole)
  *   data-span   world units across the canvas  data-disc  fill colour behind the mark
  *   data-hud    "1" draws the faint orbit ring  data-seed  point-layout seed
  */
@@ -19,7 +20,11 @@ window.NebnetMark = (() => {
     bd: ['#C9D1DC', '#F4EFE6', '#7E97BC', '#D6DC5C', '#EAA0AE', '#5C6F8C'],
     nebnet: ['#3FE0F5', '#F4EFE6', '#33A9FF', '#FFB020', '#FF4FA3', '#33A9FF'],
   };
-  const MARKS = { nebnet: { build: nebnetBuild, draw: nebnetDraw }, bd: { build: bdBuild, draw: bdDraw } };
+  const MARKS = {
+    nebnet: { build: nebnetBuild, draw: nebnetDraw },
+    bd: { build: bdBuild, draw: bdDraw },
+    keyhole: { build: keyholeBuild, draw: keyholeDraw },
+  };
   const bk = [];
   for (var i = 0; i < 18; i++) { bk.push([]); }
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,10 +41,10 @@ window.NebnetMark = (() => {
       var mark = c.getAttribute('data-mark') || 'nebnet';
       v = { c: c, ctx: c.getContext('2d'), visible: !io, mark: MARKS[mark] || MARKS.nebnet,
         n: Number(c.getAttribute('data-n')) || 1000,
-        mode: c.getAttribute('data-mode') || (mark === 'bd' ? 'bd' : 'space'), disc: c.getAttribute('data-disc') || '',
+        mode: c.getAttribute('data-mode') || (mark === 'bd' ? 'bd' : mark === 'keyhole' ? 'keyhole' : 'space'), disc: c.getAttribute('data-disc') || '',
         hud: c.getAttribute('data-hud') === '1',
         span: Number(c.getAttribute('data-span')) || 72,
-        seed: Number(c.getAttribute('data-seed')) || (mark === 'bd' ? 11 : 7), pts: null };
+        seed: Number(c.getAttribute('data-seed')) || (mark === 'bd' ? 11 : mark === 'keyhole' ? 13 : 7), pts: null };
       c._view = v;
       if (io) { io.observe(c); }
       out.push(v);
@@ -460,6 +465,167 @@ ctx.stroke();
 }
 ctx.restore();
 }
+
+  // Keyhole mark: the keyhole (a circle with a flaring slot below) and its orbit; a glint travels the rim
+  function keyholeBuild(n, seed) {
+    var R = rng(seed), P = [], i, D = 3.2;
+    var g = function () { return (R() + R() + R() + R() - 2) * 1.732; };
+    var CY = -8, RAD = 10, TOP = 19, NECK = 3.2, BASE = 8, Y0 = 0;
+    var EX = 3.54, EY = 1.35, A0 = 1.2094, LA = 55.57, LS = 18.2, LB = 16, LP = 108;
+    var halfW = function (y) { return y <= Y0 ? NECK : NECK + (BASE - NECK) * (y - Y0) / (TOP - Y0); };
+    var inCircle = function (x, y) { return x * x + (y - CY) * (y - CY) <= RAD * RAD; };
+    var inSlot = function (x, y) { return y >= CY && y <= TOP && Math.abs(x) <= halfW(y); };
+    var col = function (k, u) {
+      if (k === 0) { return u < 0.5 ? 0 : u < 0.8 ? 1 : 2; }
+      if (k === 1) { return u < 0.6 ? 0 : 1; }
+      if (k === 2) { return u < 0.4 ? 0 : u < 0.7 ? 1 : u < 0.9 ? 2 : 3; }
+      if (k === 3) { return u < 0.35 ? 0 : u < 0.6 ? 1 : u < 0.8 ? 5 : u < 0.9 ? 2 : 3; }
+      return u < 0.5 ? 1 : u < 0.85 ? 0 : 2;
+    };
+    for (i = 0; i < n; i++) {
+      var roll = R(), k, x = 0, y = 0, z = 0, p = {};
+      if (roll < 0.11) {
+        k = 0;
+        do { x = R() * 22 - 11; y = R() * 38 - 19; } while (!inCircle(x, y) && !inSlot(x, y));
+        z = R() < 0.25 ? (R() * 2 - 1) * D : (R() < 0.5 ? -D : D) + g() * 0.25;
+      } else if (roll < 0.35) {
+        k = 4;
+        var L = R() * LP;
+        if (L < LA) { var a = A0 - L / RAD; x = RAD * Math.cos(a); y = CY + RAD * Math.sin(a); }
+        else if (L < LA + LS) { var u1 = (L - LA) / LS; x = -EX - (BASE - EX) * u1; y = EY + (TOP - EY) * u1; }
+        else if (L < LA + LS + LB) { x = -BASE + 2 * BASE * (L - LA - LS) / LB; y = TOP; }
+        else { var u2 = (L - LA - LS - LB) / LS; x = BASE - (BASE - EX) * u2; y = TOP - (TOP - EY) * u2; }
+        p.L = L;
+        x += g() * 0.28; y += g() * 0.28; z = (R() * 2 - 1) * D;
+      } else if (roll < 0.39) {
+        k = 1;
+        var rc = 3.2 * Math.pow(R(), 1.6), th = R() * 6.2832, ph = Math.acos(2 * R() - 1);
+        x = rc * Math.sin(ph) * Math.cos(th); y = CY + rc * Math.cos(ph); z = rc * Math.sin(ph) * Math.sin(th);
+      } else if (roll < 0.94) {
+        k = 2;
+        p.a = R() * 6.2832; p.h = g() * 0.45;
+        var u3 = R(), cr;
+        if (u3 < 0.92) { p.rad = 26 + g() * 0.9; cr = R() < 0.45 ? 0 : R() < 0.75 ? 1 : R() < 0.9 ? 2 : 3; }
+        else { p.rad = 13 + 11 * R(); p.h = g() * 1.4; p.dim = 1; cr = R() < 0.5 ? 0 : R() < 0.8 ? 2 : 1; }
+        p.w = 0.25 * 26 / p.rad; p.cr = cr;
+      } else {
+        k = 3;
+        x = R() * 72 - 36; y = R() * 72 - 36; z = R() * 72 - 36;
+        p.vx = g() * 0.35; p.vy = -0.3 + g() * 0.3; p.vz = g() * 0.35;
+      }
+      var len = Math.sqrt(x * x + y * y + z * z) || 1;
+      p.k = k; p.x = x; p.y = y; p.z = z;
+      p.dx = x / len * 0.7 + g() * 0.3; p.dy = y / len * 0.7 + g() * 0.3; p.dz = z / len * 0.7 + g() * 0.3;
+      p.c = p.cr !== undefined ? p.cr : col(k, R());
+      p.s = R() < 0.04 ? 1.6 + R() * 0.8 : k === 2 ? 0.42 + R() * 0.42 : 0.55 + R() * 0.5;
+      p.ph = R() * 6.2832;
+      if (!p.w) { p.w = 0.6 + R() * 1.8; }
+      P.push(p);
+    }
+    return P;
+  }
+  function keyholeDraw(v, t) {
+    var c = v.c, ctx = v.ctx, i, p, b;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = Math.round((c.clientWidth || c.width) * dpr);
+    if (W < 8) { return; }
+    if (c.width !== W) { c.width = W; c.height = W; }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, W, W);
+    ctx.save();
+    if (v.disc) {
+      ctx.fillStyle = v.disc;
+      ctx.beginPath(); ctx.arc(W / 2, W / 2, W / 2, 0, 6.2832); ctx.fill();
+      ctx.beginPath(); ctx.arc(W / 2, W / 2, W / 2 - 0.5, 0, 6.2832); ctx.clip();
+    }
+    var k = W / v.span, cx = W / 2, cy = W / 2, cam = 120;
+    var yaw = 0.5 * Math.sin(t * 0.21), pitch = 0.14 * Math.sin(t * 0.16 + 1);
+    var cyw = Math.cos(yaw), syw = Math.sin(yaw), cpt = Math.cos(pitch), spt = Math.sin(pitch);
+    var bp = (t % 12) / 12, sc = bp < 0.2 ? Math.sin(bp / 0.2 * Math.PI) : 0;
+    sc = sc * sc * 3;
+    var cra = Math.cos(1.05), sra = Math.sin(1.05), crz = Math.cos(-0.5), srz = Math.sin(-0.5);
+    var spin = t * 1.4, csp = Math.cos(spin), ssp = Math.sin(spin);
+    var gl = (t * 15) % 108, dot = Math.max(1, W * 0.0028);
+    var proj = function (x, y, z) {
+      var xr = x * cyw + z * syw, zr = -x * syw + z * cyw;
+      var yr = y * cpt - zr * spt;
+      zr = y * spt + zr * cpt;
+      var f = cam / (cam - zr);
+      return [cx + xr * f * k, cy + yr * f * k, zr, f];
+    };
+    var wrap = function (a) { return ((a + 36) % 72 + 72) % 72 - 36; };
+    for (b = 0; b < 18; b++) { bk[b].length = 0; }
+    for (i = 0; i < v.pts.length; i++) {
+      p = v.pts[i];
+      var x, y, z, cc = p.c;
+      if (p.k === 2) {
+        var a = p.a + t * p.w, x0 = p.rad * Math.cos(a), z0 = p.rad * Math.sin(a), y0 = p.h;
+        var y2 = y0 * cra - z0 * sra;
+        z = y0 * sra + z0 * cra;
+        x = x0 * crz - y2 * srz;
+        y = x0 * srz + y2 * crz - 2;
+      } else if (p.k === 3) {
+        x = wrap(p.x + p.vx * t); y = wrap(p.y + p.vy * t); z = wrap(p.z + p.vz * t);
+      } else {
+        x = p.x; y = p.y; z = p.z;
+        if (p.k === 1) { var xs = x * csp - z * ssp; z = x * ssp + z * csp; x = xs; }
+        x += 0.22 * Math.sin(t * p.w + p.ph) + p.dx * sc;
+        y += 0.22 * Math.cos(t * p.w * 0.8 + p.ph * 1.3) + p.dy * sc;
+        z += p.dz * sc;
+      }
+      var q = proj(x, y, z);
+      var depth = (q[2] + 30) / 60;
+      var lvl = p.k === 3 || p.dim ? 0 : depth < 0.33 ? 0 : depth < 0.6 ? 1 : 2;
+      if (p.k === 0 || p.k === 4) { lvl = depth < 0.45 ? 0 : depth < 0.8 ? 1 : 2; }
+      var s = p.s * q[3] * dot;
+      if (p.k === 4) {
+        var dL = (p.L - gl) % 108;
+        if (dL < 0) { dL += 108; }
+        if (dL > 54) { dL = 108 - dL; }
+        if (dL < 6.5) { var w = 1 - dL / 6.5; lvl = w > 0.4 ? 2 : 1; cc = 1; s *= 1 + 0.5 * w; }
+      }
+      if (Math.sin(t * p.w * 2.3 + p.ph * 5) > 0.985) { lvl = 2; s *= 1.9; }
+      bk[cc * 3 + lvl].push(q[0], q[1], s);
+    }
+    ctx.globalCompositeOperation = 'lighter';
+    var cols = COLS[v.mode] || COLS.keyhole, al = [0.3, 0.58, 0.95], list, h;
+    for (b = 0; b < 18; b++) {
+      list = bk[b];
+      if (!list.length) { continue; }
+      ctx.fillStyle = cols[(b / 3) | 0];
+      ctx.globalAlpha = al[b % 3];
+      for (i = 0; i < list.length; i += 3) {
+        h = list[i + 2];
+        ctx.fillRect(list[i] - h / 2, list[i + 1] - h / 2, h, h);
+      }
+    }
+    var core = proj(0, -8, 0), gr = ctx.createRadialGradient(core[0], core[1], 0, core[0], core[1], 7 * k);
+    gr.addColorStop(0, cols[4]);
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalAlpha = 0.45;
+    ctx.fillStyle = gr;
+    ctx.fillRect(core[0] - 7 * k, core[1] - 7 * k, 14 * k, 14 * k);
+    if (v.hud) {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 0.3;
+      ctx.strokeStyle = cols[0];
+      ctx.lineWidth = dpr;
+      ctx.beginPath();
+      for (i = 0; i <= 72; i++) {
+        var e = proj(24 * Math.cos(i / 72 * 6.2832), 24, 24 * Math.sin(i / 72 * 6.2832));
+        if (i === 0) { ctx.moveTo(e[0], e[1]); } else { ctx.lineTo(e[0], e[1]); }
+      }
+      for (i = 0; i < 8; i++) {
+        var ta = i / 8 * 6.2832 + t * 0.1;
+        var u0 = proj(24 * Math.cos(ta), 24, 24 * Math.sin(ta)), u1 = proj(24 * Math.cos(ta), 26.5, 24 * Math.sin(ta));
+        ctx.moveTo(u0[0], u0[1]); ctx.lineTo(u1[0], u1[1]);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
 
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', start); } else { start(); }
   return { start: start, refresh: start };
