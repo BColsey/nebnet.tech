@@ -10,6 +10,13 @@
  */
 window.NEBNET_FEED = [
   {
+    date: "2026-12-02",
+    url: "https://github.com/antirez/ds4/tree/ergo",
+    title: "DwarfStar (antirez/ds4) — the branch that runs Amazon Ergo locally",
+    source: "github.com/antirez",
+    note: "antirez's deliberately narrow local inference engine for a handful of open-weight models — DeepSeek V4 Flash and PRO, GLM 5.3, Qwen3.8 Flash Next — on Metal, CUDA and ROCm. The ergo branch adds Amazon Ergo and fetches the published GGUF with the standard model script.",
+  },
+  {
     date: "2026-12-01",
     url: "https://github.com/herdrdev/herdr",
     title: "herdr — the runtime your coding agents live on",
