@@ -30,6 +30,7 @@
     <a class="brand" href="#top" aria-label="Nebnet — back to top"><svg class="wordmark" viewBox="-2 2 82 20" role="img" aria-label="nebnet"><use href="#wordmark"/></svg></a>
     <nav aria-label="Sections">
       <a href="#projects">Projects</a>
+      <a href="#log">Log</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -66,8 +67,19 @@
       <p class="empty" id="project-empty" hidden>No projects yet — add them in assets/data.js.</p>
     </section>
 
+    <section id="log" class="section" aria-labelledby="log-title">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">02 / Log</p>
+          <h2 id="log-title">Things worth keeping</h2>
+        </div>
+      </div>
+      <ol class="log reveal" id="log-list"></ol>
+      <p class="log-more-wrap"><button type="button" class="btn" id="log-more" hidden></button></p>
+    </section>
+
     <section id="about" class="section" aria-labelledby="about-title">
-      <p class="eyebrow">02 / About</p>
+      <p class="eyebrow">03 / About</p>
       <h2 id="about-title">Work in progress, in the open.</h2>
       <div class="prose reveal">
         <p>Nebnet is where my AI work lives — tools, custom models and experiments. Some of it is shipping, some of it is still in training, and each project gets a page here when there is something to show.</p>
@@ -76,7 +88,7 @@
     </section>
 
     <section id="contact" class="section" aria-labelledby="contact-title">
-      <p class="eyebrow">03 / Contact</p>
+      <p class="eyebrow">04 / Contact</p>
       <h2 id="contact-title">Let's build something.</h2>
       <div class="cta reveal">
         <a class="btn btn-primary" href="https://github.com/BColsey" target="_blank" rel="noopener me">GitHub</a>
@@ -92,6 +104,7 @@
   <noscript><p style="max-width:1120px;margin:0 auto;padding:0 24px 40px;color:#8C97C9">Enable JavaScript to see the project list and the living mark.</p></noscript>
 
   <script src="assets/data.js"></script>
+  <script src="assets/feed.js"></script>
   <script src="assets/app.js"></script>
   <script src="assets/logo.js"></script>
 </body>

@@ -52,6 +52,28 @@
     });
   }
 
+  // The log — links, notes and photos from assets/feed.js, newest first, 10 at a time
+  const feed = (window.NEBNET_FEED || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const logSection = document.getElementById('log'), logList = document.getElementById('log-list'), logMore = document.getElementById('log-more');
+  const fmt = (d) => { const t = new Date(d + 'T00:00:00'); return isNaN(t) ? d : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+  const ext = (url) => /^https?:/i.test(url) ? ' target="_blank" rel="noopener"' : '';
+  const item = (e) => {
+    const date = `<time datetime="${esc(e.date || '')}">${esc(fmt(e.date || ''))}</time>`;
+    if (e.image) {
+      const img = `<img src="${esc(e.image)}" alt="${esc(e.alt || '')}" loading="lazy">`;
+      return `<li class="log-item log-item--photo">${date}<figure>${e.url ? `<a href="${esc(e.url)}"${ext(e.url)}>${img}</a>` : img}${e.text ? `<figcaption>${esc(e.text)}</figcaption>` : ''}</figure></li>`;
+    }
+    if (e.url) return `<li class="log-item log-item--link">${date}<div><a class="log-title" href="${esc(e.url)}"${ext(e.url)}>${esc(e.title || e.url)}</a>${e.source ? `<span class="log-source">${esc(e.source)}</span>` : ''}${e.note ? `<p class="log-note">${esc(e.note)}</p>` : ''}</div></li>`;
+    return `<li class="log-item log-item--text">${date}<p class="log-text">${esc(e.text || '')}</p></li>`;
+  };
+  if (!feed.length) {
+    logSection.hidden = true; // appears as soon as the first item is logged
+  } else {
+    const render = (n) => { logList.innerHTML = feed.slice(0, n).map(item).join(''); logMore.hidden = feed.length <= n; logMore.textContent = `Show ${feed.length - n} more`; };
+    render(10);
+    logMore.addEventListener('click', () => render(feed.length));
+  }
+
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // Reveal on scroll (CSS respects prefers-reduced-motion)
