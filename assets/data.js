@@ -32,8 +32,8 @@ window.NEBNET_PROJECTS = [
     description: "An LLM inference engine written in Rust that runs models on Apple Silicon through MLX and Metal, and on NVIDIA GPUs through CUDA. Its server, enginesrv, speaks the OpenAI chat completions API and the Anthropic Messages API, with streaming and tool calls, and one process can host several models. It serves Qwen3.6-35B-A3B on both backends, Flint on Apple Silicon and Nemotron 3.5 Super on CUDA.",
     status: "live",
     links: [
-      { label: "Code", url: "https://github.com/BColsey/fifi" },
-      { label: "Docs", url: "https://github.com/BColsey/fifi/tree/main/doc" },
+      { label: "Code", url: "https://github.com/zbrdc/fifi" },
+      { label: "Docs", url: "https://github.com/zbrdc/fifi/tree/main/doc" },
     ],
   },
   {
