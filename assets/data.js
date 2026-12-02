@@ -19,10 +19,12 @@
 window.NEBNET_PROJECTS = [
   {
     name: "BD Code",
-    tagline: "A tool by Nebnet — in the works.",
+    tagline: "One workspace for every coding agent.",
+    description: "Runs Codex, Claude Code, OpenCode, Cursor, Grok, Antigravity, Pi and other agents, each in its own worktree, and gives you one place to review their work. Nothing reports home, and a markdown file compiles into a plugin. An unofficial fork of M3 Code, which forks T3 Code.",
     status: "building",
     page: "bd-code.html",
     mark: "bd",
+    links: [{ label: "Code", url: "https://github.com/BColsey/bd-code" }],
   },
   {
     name: "Keyhole",

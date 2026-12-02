@@ -101,6 +101,7 @@ h2 { font: 600 clamp(26px, 3vw, 36px)/1.15 var(--font-sans); letter-spacing: -.0
 /* about + contact */
 .prose { display: grid; gap: 16px; max-width: 62ch; margin-top: 24px; font-size: 18px; color: var(--muted); }
 .prose strong { color: var(--fg); font-weight: 600; }
+.prose code { font: 400 .88em var(--font-mono); color: var(--fg); background: rgba(214, 220, 92, .1); padding: 2px 6px; border-radius: 6px; }
 
 /* footer */
 .footer { max-width: var(--wrap); margin: 0 auto; padding: 32px var(--gutter) 48px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--border); color: var(--muted); font: 400 12px/1.4 var(--font-mono); letter-spacing: .06em; }

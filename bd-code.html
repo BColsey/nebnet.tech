@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BD Code — a tool by Nebnet</title>
-  <meta name="description" content="BD Code — a tool by Nebnet. In the works.">
+  <title>BD Code — a workspace for coding agents</title>
+  <meta name="description" content="BD Code — a workspace for coding agents: every agent in its own worktree, one place to review their work. A tool by Nebnet.">
   <meta name="theme-color" content="#0E1117">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://nebnet.tech/bd-code.html">
   <meta property="og:url" content="https://nebnet.tech/bd-code.html">
-  <meta property="og:title" content="BD Code — a tool by Nebnet">
-  <meta property="og:description" content="A tool by Nebnet. In the works.">
+  <meta property="og:title" content="BD Code — a workspace for coding agents">
+  <meta property="og:description" content="A workspace for coding agents — every agent in its own worktree, one place to review their work. A tool by Nebnet.">
   <link rel="icon" href="assets/bd-code-icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,7 +31,7 @@
     </symbol>
   </svg>
 
-  <a class="skip" href="#mark">Skip to content</a>
+  <a class="skip" href="#what">Skip to content</a>
 
   <header class="nav">
     <a class="brand" href="index.html" aria-label="Nebnet — home"><svg class="wordmark" viewBox="-2 2 82 20" role="img" aria-label="nebnet"><use href="#wordmark"/></svg></a>
@@ -52,16 +52,39 @@
         <svg class="wordmark" viewBox="-2 2 92 20" role="img" aria-label="bd code"><use href="#wordmark-bd"/></svg>
         <p class="lockup"><span>a tool by</span><svg class="wordmark" viewBox="-2 2 82 20" role="img" aria-label="nebnet"><use href="#wordmark"/></svg></p>
         <p class="eyebrow">Project · BD Code</p>
-        <h1 id="hero-title">In the works.</h1>
-        <p class="lede">BD Code is a tool by Nebnet that's still being built. This page will have the details when there's something to show — for now, the mark.</p>
+        <h1 id="hero-title">One workspace for every coding agent.</h1>
+        <p class="lede">BD Code runs Codex, Claude Code, OpenCode, Cursor, Grok, Antigravity, Pi and other agents, each in its own worktree, and gives you one place to review their work. Nothing reports home.</p>
         <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/BColsey/bd-code" target="_blank" rel="noopener">Code</a>
           <a class="back" href="index.html#projects">← All projects</a>
         </div>
       </div>
     </section>
 
+    <section id="what" class="section" tabindex="-1" aria-labelledby="what-title">
+      <p class="eyebrow">01 / What it is</p>
+      <h2 id="what-title">Many agents, many worktrees, one place to review</h2>
+      <div class="prose">
+        <p>BD Code is a workspace for coding agents: one app that runs Codex, Claude Code, OpenCode, Cursor, Grok, Antigravity, Pi and other agents, each in its own worktree, where you review their work.</p>
+        <p>It is an <strong>unofficial fork</strong> of M3 Code, which is itself a fork of T3 Code — not affiliated with, endorsed by or maintained by either. It installs beside them and keeps its own data in <code>~/.bdcode</code>; it never reads, moves or deletes <code>~/.t3</code> or <code>~/.m3</code>.</p>
+        <p>Everything M3 Code and T3 Code do today still works — the providers above, worktree threads, checkpoints, diffs and pull requests, the terminal and preview browser, remote access over your own network.</p>
+      </div>
+    </section>
+
+    <section id="adds" class="section" aria-labelledby="adds-title">
+      <p class="eyebrow">02 / What it sets out to add</p>
+      <h2 id="adds-title">Built in milestones, in the open</h2>
+      <ul class="features">
+        <li><h3>Nothing reports home</h3><p>No analytics, no crash reporting and no self-update. A local trace log you can read and export, and an egress test that fails the build if the app talks to a host that is not on a published allow-list.</p></li>
+        <li><h3>Markdown becomes a plugin</h3><p>One markdown file compiles into a panel plugin, with prompts and checklists that drive the app. The same markdown can be handed to an agent to build a plugin with code.</p></li>
+        <li><h3>A safer plugin host</h3><p>Sandboxed panels, permissions the user grants one by one, and helper processes off by default.</p></li>
+        <li><h3>A worker message board</h3><p>Agents in different threads on different providers leave each other notes.</p></li>
+        <li><h3>Hermes Agent as the coordinator</h3><p>It plans and hands out work; BD Code runs it in worktrees, where a person reviews it.</p></li>
+      </ul>
+    </section>
+
     <section id="mark" class="section" aria-labelledby="mark-title">
-      <p class="eyebrow">01 / The mark</p>
+      <p class="eyebrow">03 / The mark</p>
       <h2 id="mark-title">A grey cat, made of points</h2>
       <div class="prose">
         <p>BD Code's living logo is a cat's head drawn as a cloud of nine thousand points, with an orbit. It blinks, twitches an ear, and reads as a lit silhouette down to sixteen pixels.</p>
@@ -90,6 +113,14 @@
       </div>
     </section>
 
+
+    <section id="links" class="section" aria-labelledby="links-title">
+      <p class="eyebrow">04 / Links</p>
+      <h2 id="links-title">Follow along</h2>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/BColsey/bd-code" target="_blank" rel="noopener">Code</a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
