@@ -18,9 +18,9 @@ window.NEBNET_FEED = [
   },
   {
     date: "2026-12-01",
-    url: "https://aws.amazon.com/blogs/aws/introducing-amazon-nova-forge-build-your-own-frontier-models-using-nova/",
-    title: "Amazon Nova Forge — build your own frontier models using Nova",
-    source: "AWS News Blog",
-    note: "A service to train your own frontier model from early Nova checkpoints, blending your datasets with Amazon Nova-curated training data, hosted on AWS. Announced at re:Invent 2025 alongside Nova 2 Lite, the fast reasoning model AWS pairs with it.",
+    url: "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/",
+    title: "Amazon Ergo — an open-weight model for software engineering and agentic AI",
+    source: "AWS What's New",
+    note: "Launched 30 Nov 2026 and on Bedrock from 1 Dec: open weights, built for writing features, debugging and modernizing code, and multistep agent workflows, with fast responses and a low cost per task. Fine-tune it on SageMaker AI with your own data and deploy it wherever you want.",
   },
 ];
