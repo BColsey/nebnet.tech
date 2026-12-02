@@ -12,7 +12,7 @@
 
   // Cards
   grid.innerHTML = projects.map((p, i) => {
-    const look = { bd: { mark: 'bd', seed: 11, tile: '#171C26' }, keyhole: { mark: 'keyhole', seed: 13, tile: '#0F4C5C' } }[p.mark] || { mark: 'nebnet', seed: 7 };
+    const look = { bd: { mark: 'bd', seed: 11, tile: '#171C26' }, keyhole: { mark: 'keyhole', seed: 13, tile: '#0F4C5C' }, folding: { mark: 'folding', seed: 15, tile: '#1C1440' } }[p.mark] || { mark: 'nebnet', seed: 7 };
     const visual = p.image
       ? `<img class="emblem" src="${esc(p.image)}" alt="" width="56" height="56" loading="lazy">`
       : `<canvas class="mark" data-mark="${look.mark}"${look.mode ? ` data-mode="${look.mode}"` : ''} data-n="600" data-span="60" data-seed="${look.seed + i}" aria-hidden="true"></canvas>`;
