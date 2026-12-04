@@ -10,6 +10,13 @@
  */
 window.NEBNET_FEED = [
   {
+    date: "2026-12-04",
+    url: "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    title: "Qwen4-35B-A3B — 35B parameters, 3B active, a million-token context, Apache-2.0",
+    source: "huggingface.co/Qwen",
+    note: "The open Qwen4 architecture in a small package: a Gated DeltaNet and sparse-attention hybrid with a 20B n-gram embedding table and a multi-token-prediction head, giving a native 1M-token context with a small KV cache. Built for long-horizon agentic work and more concise reasoning, and it already runs in llama.cpp, vLLM, SGLang and Ollama.",
+  },
+  {
     date: "2026-12-02",
     url: "https://github.com/antirez/ds4/tree/ergo",
     title: "DwarfStar (antirez/ds4) — the branch that runs Amazon Ergo locally",
