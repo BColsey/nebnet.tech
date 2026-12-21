@@ -11,17 +11,18 @@
   const norm = (t) => String(t).toLowerCase().trim().replace(/\s+/g, '-');
 
   // Cards
-  grid.innerHTML = projects.map((p, i) => {
+  const card = (p) => {
     const look = { bd: { mark: 'bd', seed: 11, tile: '#171C26' }, keyhole: { mark: 'keyhole', seed: 13, tile: '#0F4C5C' }, folding: { mark: 'folding', seed: 15, tile: '#1C1440' } }[p.mark] || { mark: 'nebnet', seed: 7 };
     const visual = p.image
       ? `<img class="emblem" src="${esc(p.image)}" alt="" width="56" height="56" loading="lazy">`
-      : `<canvas class="mark" data-mark="${look.mark}"${look.mode ? ` data-mode="${look.mode}"` : ''} data-n="600" data-span="60" data-seed="${look.seed + i}" aria-hidden="true"></canvas>`;
+      : `<canvas class="mark" data-mark="${look.mark}" data-n="900" data-span="68" data-seed="${look.seed}" aria-hidden="true"></canvas>`;
     const tile = look.tile ? ` style="background:${look.tile}"` : '';
-    const links = [{ label: 'Read more', url: p.page }, ...(p.links || [])].filter((l) => l.url).map((l) =>
+    const links = [{ label: `Explore ${p.name}`, url: p.page }, ...(p.links || [])].filter((l) => l.url).map((l) =>
       `<a href="${esc(l.url)}"${/^https?:/i.test(l.url) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)}<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join('');
-    return `<li class="card reveal" data-tags="${(p.tags || []).map(norm).map(esc).join(' ')}">
+    const preview = !links && !p.description && !p.tags && !p.year && !p.credit && p.status === 'building';
+    return `<li class="card reveal${preview ? ' preview' : ''}${p.credit ? ' related' : ''}" data-tags="${(p.tags || []).map(norm).map(esc).join(' ')}">
       <div class="card-top">
-        <div class="emblem-tile"${tile}>${visual}</div>
+        ${p.credit ? `<span class="credit">Related · ${esc(p.credit)}</span>` : `<div class="emblem-tile"${tile}>${visual}</div>`}
         <div class="card-meta">${p.year ? `<span class="year">${esc(p.year)}</span>` : ''}${p.status ? `<span class="status status-${esc(p.status)}">${STATUS[p.status] || esc(p.status)}</span>` : ''}</div>
       </div>
       <h3 class="card-title">${p.page ? `<a href="${esc(p.page)}">${esc(p.name)}</a>` : esc(p.name)}</h3>
@@ -30,14 +31,14 @@
       ${(p.tags || []).length ? `<ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
       ${links ? `<div class="links">${links}</div>` : ''}
     </li>`;
-  }).join('');
+  };
+  if (window.NEBNET_PROJECTS) grid.innerHTML = projects.map(card).join('');
 
   // Filters: "All" plus one button per tag in use (every tag matches at least one card)
   const tags = [...new Set(projects.flatMap((p) => p.tags || []))].sort();
   if (!projects.length) {
     filters.hidden = true;
-    empty.textContent = 'No projects yet — add them in assets/data.js.';
-    empty.hidden = false;
+    empty.hidden = !!grid.children.length;
   } else {
     filters.hidden = !tags.length; // teasers carry no tags; an "All"-only bar is noise
     filters.innerHTML = ['', ...tags].map((t) => `<button type="button" data-tag="${esc(t)}" aria-pressed="${!t}">${t ? esc(t) : 'All'}</button>`).join('');
@@ -66,12 +67,21 @@
     if (e.url) return `<li class="log-item log-item--link">${date}<div><a class="log-title" href="${esc(e.url)}"${ext(e.url)}>${esc(e.title || e.url)}</a>${e.source ? `<span class="log-source">${esc(e.source)}</span>` : ''}${e.note ? `<p class="log-note">${esc(e.note)}</p>` : ''}</div></li>`;
     return `<li class="log-item log-item--text">${date}<p class="log-text">${esc(e.text || '')}</p></li>`;
   };
-  if (!feed.length) {
-    logSection.hidden = true; // appears as soon as the first item is logged
-  } else {
-    const render = (n) => { logList.innerHTML = feed.slice(0, n).map(item).join(''); logMore.hidden = feed.length <= n; logMore.textContent = `Show ${feed.length - n} more`; };
-    render(10);
-    logMore.addEventListener('click', () => render(feed.length));
+  if (feed.length) {
+    logSection.hidden = false;
+    document.querySelector('nav a[href="#log"]').hidden = false;
+    logList.innerHTML = feed.slice(0, 10).map(item).join('');
+    if (feed.length > 10) {
+      logMore.textContent = `Show ${feed.length - 10} more`;
+      logMore.hidden = false;
+      logMore.addEventListener('click', () => {
+        logList.insertAdjacentHTML('beforeend', feed.slice(10).map(item).join(''));
+        logMore.hidden = true;
+        const first = logList.children[10];
+        first.tabIndex = -1;
+        first.focus();
+      }, { once: true });
+    }
   }
 
   document.getElementById('year').textContent = new Date().getFullYear();

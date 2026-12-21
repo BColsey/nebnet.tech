@@ -4,13 +4,14 @@
  *
  *   name         required
  *   tagline      one line: what it is. Shown under the name.
- *   description  two or three sentences (optional — leave out for a teaser)
+ *   description  a short explanation (optional — leave out for a teaser)
  *   year         number, optional
  *   status       "live" | "building" | "experiment" | "archived", optional
  *   tags         short labels — they also become the filter buttons, optional
  *   links        [{ label, url }] e.g. Visit, Code, Docs, Write-up, optional
- *   page         path to a project page — the title links to it and a "Read more" link is added
- *   mark         "nebnet" (default), "bd" (BD Code cat), "keyhole" (the door in Keyhole's palette) or "folding" (Space Folding's folded sheet, violet)
+ *   page         path to a project page — the title links to it and an "Explore [name]" link is added
+ *   mark         "nebnet" (default), "bd" (BD Code cat), "keyhole" (the amber keyhole) or "folding" (Space Folding's folded sheet, violet)
+ *   credit       source of a related project; replaces the Nebnet mark
  *   image        path or URL to a screenshot; leave out to use a living-mark tile
  *
  * A teaser is just an entry with only name + tagline + status: it reveals the
@@ -19,21 +20,30 @@
 window.NEBNET_PROJECTS = [
   {
     name: "BD Code",
-    tagline: "One workspace for every coding agent.",
-    description: "Runs Codex, Claude Code, OpenCode, Cursor, Grok, Antigravity, Pi and other agents, each in its own worktree, and gives you one place to review their work. Nothing reports home, and a markdown file compiles into a plugin. An unofficial fork of M3 Code, which forks T3 Code.",
+    tagline: "One workspace for coding agents.",
+    description: "Run each agent in its own Git worktree and review the changes in one place. An unofficial fork of M3 Code, itself a fork of T3 Code.",
     status: "building",
     page: "bd-code.html",
     mark: "bd",
-    links: [{ label: "Code", url: "https://github.com/BColsey/bd-code" }],
+    links: [{ label: "Source", url: "https://github.com/BColsey/bd-code" }],
+  },
+  {
+    name: "Space Folding",
+    tagline: "Give your agent the right files first.",
+    description: "Search a local repository for the files, symbols and snippets that matter to a task. Send the results to your agent through the CLI or MCP.",
+    status: "building",
+    mark: "folding",
+    links: [{ label: "View Space Folding source", url: "https://github.com/BColsey/spacefolding" }],
   },
   {
     name: "fifi",
-    tagline: "LLM inference in Rust, on Apple Silicon and NVIDIA GPUs.",
-    description: "An LLM inference engine written in Rust that runs models on Apple Silicon through MLX and Metal, and on NVIDIA GPUs through CUDA. Its server, enginesrv, speaks the OpenAI chat completions API and the Anthropic Messages API, with streaming and tool calls, and one process can host several models. It serves Qwen3.6-35B-A3B on both backends, Flint on Apple Silicon and Nemotron 3.5 Super on CUDA.",
+    credit: "zbrdc/fifi",
+    tagline: "Run language models on Apple Silicon and NVIDIA GPUs.",
+    description: "This Rust inference server accepts both OpenAI and Anthropic API requests.",
     status: "live",
     links: [
-      { label: "Code", url: "https://github.com/zbrdc/fifi" },
-      { label: "Docs", url: "https://github.com/zbrdc/fifi/tree/main/doc" },
+      { label: "Read fifi docs", url: "https://github.com/zbrdc/fifi/tree/main/doc" },
+      { label: "Source", url: "https://github.com/zbrdc/fifi" },
     ],
   },
   {
@@ -46,13 +56,5 @@ window.NEBNET_PROJECTS = [
     name: "Custom coding models for Go",
     tagline: "In training.",
     status: "building",
-  },
-  {
-    name: "Space Folding",
-    tagline: "The local-first context-engineering engine for coding agents.",
-    description: "Spacefolding is a local-first context engine that indexes a repository and returns prompt-ready files, symbols, and snippets through CLI, MCP, and an optional web inspector. Before an agent edits, it ranks the files, symbols, and snippets most likely to matter for the task, then returns a prompt-sized bundle the agent can read immediately. It is also a realism-gated evaluation harness for agent-context claims.",
-    status: "building",
-    mark: "folding",
-    links: [{ label: "Code", url: "https://github.com/BColsey/spacefolding" }],
   },
 ];
