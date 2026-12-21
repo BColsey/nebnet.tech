@@ -10,6 +10,13 @@
  */
 window.NEBNET_FEED = [
   {
+    date: "2026-12-17",
+    url: "https://mistral.ai/news/mistral-5/",
+    title: "Mistral 5 Nano and Flash — open-weight MoE previews",
+    source: "mistral.ai",
+    note: "Can smaller open-weight models hold their own on real repository tasks? Mistral tested these 1M-context MoE previews — Nano (95B, 7B active; fits on one H100 or H200) and Flash (422B, 24B active) — on 200 held-out monorepo PRs, with tunable reasoning effort and weights on Hugging Face.",
+  },
+  {
     date: "2026-12-04",
     url: "https://huggingface.co/Qwen/Qwen4-35B-A3B",
     title: "Qwen4-35B-A3B — a million tokens of context",
