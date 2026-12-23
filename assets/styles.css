@@ -128,7 +128,7 @@ h2 { font: 600 clamp(26px, 3vw, 36px)/1.15 var(--font-sans); letter-spacing: -.0
 .links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .empty { color: var(--muted); padding: 40px 24px; text-align: center; border: 1px dashed var(--border); border-radius: 18px; }
 
-/* about + contact */
+/* .prose — shared with bd-code.html */
 .prose { display: grid; gap: 16px; max-width: 62ch; margin-top: 24px; font-size: 18px; color: var(--muted); }
 .prose strong { color: var(--fg); font-weight: 600; }
 .prose code { font: 400 .88em var(--font-mono); color: var(--fg); background: rgba(214, 220, 92, .1); padding: 2px 6px; border-radius: 6px; }

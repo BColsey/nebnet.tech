@@ -51,7 +51,8 @@ window.NEBNET_PROJECTS = [
   },
   {
     name: "Keyhole",
-    tagline: "In the works.",
+    tagline: "Reach your home network over WireGuard, without taking the phone's VPN slot.",
+    description: "An Android app that runs WireGuard inside the app, so a work or privacy VPN can keep Android's single VPN slot. Its built-in browser and local port forwards reach home devices, and the config is encrypted on the device behind your fingerprint or screen lock. TCP only.",
     status: "building",
     mark: "keyhole",
   },
