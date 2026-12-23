@@ -30,12 +30,12 @@ window.NEBNET_PROJECTS = [
   {
     name: "Space Folding",
     tagline: "Give your agent the right files first.",
-    description: "Search a local repository for the files, symbols and snippets that matter to a task. Send the results to your agent through the CLI or MCP. In a controlled offline benchmark, at a budget of 1,024 estimated tokens it returned the complete function or method in 798 of 1,371 exact-name lookups, up from 348. That measures context coverage only.",
+    description: "Search a local repository for the files, symbols and snippets that matter to a task. Send the results to your agent through the CLI or MCP. In an offline test with a limit of 1,024 estimated content tokens, Space Folding returned the full definition in 798 of 1,371 exact-name lookups, up from 348. This measures context coverage only.",
     status: "building",
     mark: "folding",
     links: [
       { label: "View Space Folding source", url: "https://github.com/BColsey/spacefolding" },
-      { label: "Space Folding benchmark", url: "https://github.com/BColsey/spacefolding/blob/e53da2318abc273aee1091e9d999e086f078bfd2/benchmarks/PACK-COVERAGE.md#direct-name-lookups" },
+      { label: "Space Folding benchmark", url: "https://github.com/BColsey/spacefolding/releases/tag/benchmark-definition-coverage-e53da23" },
     ],
   },
   {
